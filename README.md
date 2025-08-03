@@ -64,9 +64,13 @@ Not Covered:
 - Social engineering
 - Malicious VPN endpoints you don’t control
 
+--- 
+
 ## Traffic flow
 
-![Traffic Flow Diagram](../assets/diagrams/traffic-flow.svg)
+![Traffic Flow Diagram](assets/diagrams/traffic-flow.svg)
+
+---
 
 ## Post‑Conference Cleanup
 
@@ -78,7 +82,7 @@ Once you’re done with the conference, or any hostile network engagement:
 ./scripts/vpn_switch.sh --off
 ```
 
-2.	Destroy VPS — remove all server configs/logs instantly.
+2.	Destroy VPS - remove all server configs/logs instantly.
 3.	Remove local VPN configs (optional paranoia):
 
 ```bash
@@ -101,6 +105,6 @@ rm -rf ~/secure-adhoc-vpn/config/*.conf
 
 ## License
 
-MIT License — free to use, modify, and share.
+MIT License - free to use, modify, and share.
 
 
