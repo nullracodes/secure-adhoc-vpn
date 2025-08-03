@@ -25,7 +25,7 @@ cd secure-adhoc-vpn
 ./scripts/vpn-health.sh
 ```
 
--- 
+---
 
 ## Security Conference / Hostile Network Checklist
 
