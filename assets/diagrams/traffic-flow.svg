@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="300" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .box { fill: #1f2937; stroke: #9ca3af; stroke-width: 2; rx: 8; ry: 8; }
+    .text { font-family: monospace; font-size: 14px; fill: #f3f4f6; }
+    .arrow { stroke: #9ca3af; stroke-width: 2; marker-end: url(#arrowhead); }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+      refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- Laptop -->
+  <rect x="30" y="100" width="150" height="80" class="box"/>
+  <text x="45" y="145" class="text">Laptop</text>
+
+  <!-- VPN Tunnel -->
+  <line x1="180" y1="140" x2="340" y2="140" class="arrow"/>
+  <text x="200" y="130" class="text">VPN Tunnel</text>
+
+  <!-- VPN Server -->
+  <rect x="340" y="100" width="180" height="80" class="box"/>
+  <text x="355" y="130" class="text">VPN Server</text>
+  <text x="355" y="150" class="text">+ Firewall</text>
+  <text x="355" y="170" class="text">+ Fail2ban</text>
+
+  <!-- DoH -->
+  <line x1="520" y1="140" x2="660" y2="140" class="arrow"/>
+  <text x="540" y="130" class="text">DoH</text>
+
+  <!-- Internet -->
+  <rect x="660" y="100" width="110" height="80" class="box"/>
+  <text x="675" y="145" class="text">Internet</text>
+</svg>

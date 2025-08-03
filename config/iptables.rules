@@ -1,0 +1,41 @@
+*filter
+
+# Default policy: drop everything
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow loopback
+-A INPUT -i lo -j ACCEPT
+
+# Allow established/related traffic
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# Allow SSH (non-standard port)
+-A INPUT -p tcp --dport 10250 -j ACCEPT
+
+# Allow WireGuard (UDP)
+-A INPUT -p udp --dport 51820 -j ACCEPT
+
+# Allow OpenVPN (TCP + UDP)
+-A INPUT -p udp --dport 1194 -j ACCEPT
+-A INPUT -p tcp --dport 1194 -j ACCEPT
+
+# Allow forwarding for VPN clients
+-A FORWARD -i wg0 -j ACCEPT
+-A FORWARD -o wg0 -j ACCEPT
+-A FORWARD -i tun0 -j ACCEPT
+-A FORWARD -o tun0 -j ACCEPT
+
+COMMIT
+
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+
+# NAT for outbound traffic
+-A POSTROUTING -o eth0 -j MASQUERADE
+
+COMMIT
