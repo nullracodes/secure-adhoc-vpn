@@ -12,7 +12,7 @@
 -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
 # Allow SSH (non-standard port)
--A INPUT -p tcp --dport 10250 -j ACCEPT
+-A INPUT -p tcp --dport 31337 -j ACCEPT
 
 # Allow WireGuard (UDP)
 -A INPUT -p udp --dport 51820 -j ACCEPT
